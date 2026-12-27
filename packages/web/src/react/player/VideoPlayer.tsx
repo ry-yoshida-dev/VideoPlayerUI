@@ -4,7 +4,7 @@ import { ContentFit, PlaybackState, PlayerController } from "@video-player-ui/co
 import type { PlayerSnapshot, PresentedFrame, Unsubscribe } from "@video-player-ui/core";
 
 import { CenterIndicator } from "../indicators/CenterIndicator.js";
-import { FrameCapture } from "../../capture/FrameCapture.js";
+import { VideoFrameCapturer } from "../../capture/VideoFrameCapturer.js";
 import type { CapturedFrame } from "../../capture/CapturedFrame.js";
 import type { FrameCaptureOptions } from "../../capture/FrameCaptureOptions.js";
 import type { CopyNotice } from "../controls/CopyNotice.js";
@@ -100,7 +100,7 @@ export function VideoPlayer(props: VideoPlayerProps): ReactElement {
 
   const captureFrame: (options?: FrameCaptureOptions) => Promise<Blob> = useCallback(
     (options?: FrameCaptureOptions): Promise<Blob> =>
-      video === null ? Promise.reject(new Error("The video element is not mounted")) : new FrameCapture(video).toBlob(options),
+      video === null ? Promise.reject(new Error("The video element is not mounted")) : new VideoFrameCapturer(video).toBlob(options),
     [video],
   );
 
@@ -110,7 +110,7 @@ export function VideoPlayer(props: VideoPlayerProps): ReactElement {
         throw new Error("The player is not loaded");
       }
       const frame: PresentedFrame = await controller.settledFrame();
-      const blob: Blob = await new FrameCapture(video).toBlob(options);
+      const blob: Blob = await new VideoFrameCapturer(video).toBlob(options);
       return { timeId: frame.timeId, blob, width: video.videoWidth, height: video.videoHeight };
     },
     [video, controller],
@@ -122,7 +122,7 @@ export function VideoPlayer(props: VideoPlayerProps): ReactElement {
     }
     const notify: (status: CopyStatus) => void = (status: CopyStatus): void =>
       setCopyNotice((previous: CopyNotice | null) => ({ status, serial: (previous?.serial ?? 0) + 1 }));
-    new FrameCapture(video)
+    new VideoFrameCapturer(video)
       .copyToClipboard()
       .then(() => notify(CopyStatus.SUCCEEDED))
       .catch(() => notify(CopyStatus.FAILED));

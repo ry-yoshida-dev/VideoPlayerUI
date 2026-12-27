@@ -1,5 +1,5 @@
 export type { CapturedFrame } from "./capture/CapturedFrame.js";
-export { FrameCapture } from "./capture/FrameCapture.js";
+export { VideoFrameCapturer } from "./capture/VideoFrameCapturer.js";
 export type { FrameCaptureOptions } from "./capture/FrameCaptureOptions.js";
 export { ImageEncoding } from "./capture/ImageEncoding.js";
 

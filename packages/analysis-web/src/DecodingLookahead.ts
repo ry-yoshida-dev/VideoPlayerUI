@@ -1,7 +1,7 @@
 import type { AnalysisRequest } from "@video-player-ui/analysis";
 import { PlaybackState } from "@video-player-ui/core";
 import type { FrameTable, MediaInfo, PlayerSnapshot, Timeline } from "@video-player-ui/core";
-import { FrameCapture } from "@video-player-ui/web";
+import { VideoFrameCapturer } from "@video-player-ui/web";
 import type { DecodedFrame } from "@video-player-ui/web";
 
 import type { DecodingLookaheadOptions } from "./DecodingLookaheadOptions.js";
@@ -138,7 +138,7 @@ export class DecodingLookahead {
 
   private encode(timeId: number, decoded: DecodedFrame): Promise<AnalysisRequest> {
     const { displayWidth: width, displayHeight: height }: VideoFrame = decoded.frame;
-    const encoding: Promise<Blob> = FrameCapture.encode(decoded.frame, width, height, this.options.capture);
+    const encoding: Promise<Blob> = VideoFrameCapturer.encode(decoded.frame, width, height, this.options.capture);
     decoded.frame.close();
     return encoding.then(async (blob: Blob) => ({
       timeId,

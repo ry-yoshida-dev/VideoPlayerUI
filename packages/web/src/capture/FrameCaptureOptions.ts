@@ -1,7 +1,7 @@
 import type { ImageEncoding } from "./ImageEncoding.js";
 
 /**
- * How {@link FrameCapture} encodes a frame.
+ * How {@link VideoFrameCapturer} encodes a frame.
  */
 export interface FrameCaptureOptions {
   /** Image format. Defaults to {@link ImageEncoding.PNG}. */

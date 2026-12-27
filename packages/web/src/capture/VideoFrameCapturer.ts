@@ -4,11 +4,11 @@ import { ImageEncoding } from "./ImageEncoding.js";
 /**
  * Copies the frame an `HTMLVideoElement` is showing, at the video's own resolution.
  */
-export class FrameCapture {
+export class VideoFrameCapturer {
   private readonly video: HTMLVideoElement;
 
   /**
-   * Bind the capture to a video element.
+   * Bind the capturer to a video element.
    *
    * @param video - Element whose current frame is captured.
    */
@@ -28,7 +28,7 @@ export class FrameCapture {
     if (width === 0 || height === 0) {
       return Promise.reject(new Error("The video has no decoded frame to capture"));
     }
-    return FrameCapture.encode(this.video, width, height, options);
+    return VideoFrameCapturer.encode(this.video, width, height, options);
   }
 
   /**

@@ -22,7 +22,7 @@ needed. The control bar sits below the video and never hides; children extend th
 | [src/engine](src/engine) | `HtmlVideoPlaybackEngine` over `HTMLVideoElement` |
 | [src/frame-table](src/frame-table) | Frame table resolvers: MP4 sample table, constant frame rate, fallback chain |
 | [src/surface](src/surface) | `CanvasDrawingSurface`, the Canvas 2D `DrawingSurface` |
-| [src/capture](src/capture) | `FrameCapture`: frame on screen or any image, encoded to a `Blob` or the clipboard |
+| [src/capture](src/capture) | `VideoFrameCapturer`: frame on screen or any image, encoded to a `Blob` or the clipboard |
 | [src/decoding](src/decoding) | `Mp4MetadataReader`, `Mp4SampleTable` and `SequentialFrameDecoder`: MP4 structure parsing without the media data, and exact frame-by-frame WebCodecs decoding |
 | [src/source](src/source) | Video sources, `CrossOrigin` modes and byte range reading of URLs and files |
 | [src/keyboard](src/keyboard) | `KeyboardShortcuts` and the `PlayerAction` commands they trigger |
